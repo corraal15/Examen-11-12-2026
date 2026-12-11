@@ -8,7 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import edu.ivan.examen2.dtos.PrestamoRequestDTO;
 import edu.ivan.examen2.dtos.PrestamoResponseDTO;
+import edu.ivan.examen2.entities.Libro;
 import edu.ivan.examen2.entities.Prestamo;
+import edu.ivan.examen2.entities.Usuario;
 import edu.ivan.examen2.repositories.ILibroRepository;
 import edu.ivan.examen2.repositories.IPrestamoRepository;
 import edu.ivan.examen2.repositories.IUsuarioRepository;
@@ -30,17 +32,18 @@ public class PrestamoService implements IPrestamoService{
     @Override
     @Transactional
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO pRDto) {
-        Prestamo p = new Prestamo();
-        Optional usuario=
-        Prestamo p = new Prestamo(pRDto.fecha(),pRDto.dias(),usuarioRepo.findById(pRDto.usuarioId()),libroRepo.findById(pRDto.libroId()));
-
+        Optional<Usuario> optUsuario = usuarioRepo.findById(pRDto.usuarioId());
+        Usuario u = optUsuario.get();
+        Optional<Libro> optLibro = libroRepo.findById(pRDto.libroId());
+        Libro l = optLibro.get();
         
+        Prestamo p = new Prestamo(pRDto.fecha(),pRDto.dias(),u,l);
+
 
         Prestamo pbd= prestamoRepo.save(p);
-
-
         
-        return new PrestamoResponseDTO(pbd.getId(),pbd.getUsuario().getNombre() ,pbd.get, null, null);
+        return new PrestamoResponseDTO(pbd.getId(),pbd.getUsuario().getNombre() ,pbd.getLibro().getTitulo(), pbd.getFecha(), pbd.getDias());
+        
     }
 
 }

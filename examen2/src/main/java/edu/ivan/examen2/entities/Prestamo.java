@@ -32,6 +32,7 @@ public class Prestamo {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "libro_id")
     private Libro libro;
+    
 
     public LocalDate getFecha() {
         return fecha;

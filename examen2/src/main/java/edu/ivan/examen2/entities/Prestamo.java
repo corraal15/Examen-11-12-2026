@@ -1,6 +1,5 @@
 package edu.ivan.examen2.entities;
 
-import java.beans.ConstructorProperties;
 import java.time.LocalDate;
 
 import jakarta.persistence.Column;

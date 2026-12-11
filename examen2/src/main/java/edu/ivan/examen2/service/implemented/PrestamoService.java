@@ -46,6 +46,12 @@ public class PrestamoService implements IPrestamoService{
         
     }
 
+    @Override
+    public List<PrestamoResponseDTO> listarPrestamosPorUsuario(Long id) {
+        
+    }
+    
+
 }
 
        

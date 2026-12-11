@@ -7,6 +7,10 @@ import edu.ivan.examen2.dtos.PrestamoResponseDTO;
 
 @Service
 public interface IPrestamoService {
-    private PrestamoResponseDTO guardarUsuario(PrestamoRequestDTO dto){};
+   
+    
 
+    public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO pRDto);
+    
 }
+

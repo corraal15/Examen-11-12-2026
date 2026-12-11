@@ -25,10 +25,7 @@ public String crearPrestamo(@RequestBody String param) {
 public String listarPrestamos(@RequestParam String param) {
     return new String();
 }
-@GetMapping("/{id}")
-public String getMethodName(@RequestParam Long id   @PathVariable(value = "id")) {
-    return new String();
-}
+
 
 
 

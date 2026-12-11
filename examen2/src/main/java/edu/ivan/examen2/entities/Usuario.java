@@ -25,6 +25,43 @@ public class Usuario {
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Prestamo> prestamo = new ArrayList<>();
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public List<Prestamo> getPrestamo() {
+        return prestamo;
+    }
+
+    public void setPrestamo(List<Prestamo> prestamo) {
+        this.prestamo = prestamo;
+    }
+
+    @Override
+    public String toString() {
+        return "Usuario [id=" + id + ", nombre=" + nombre + ", prestamo=" + prestamo + "]";
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Usuario() {
+    }
+
+    public Usuario(String nombre, List<Prestamo> prestamo) {
+        this.nombre = nombre;
+        this.prestamo = prestamo;
+    }
     
 
 }

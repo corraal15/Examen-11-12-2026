@@ -10,8 +10,6 @@ import edu.ivan.examen2.dtos.PrestamoResponseDTO;
 @Service
 public interface IPrestamoService {
    
-    
-
     public PrestamoResponseDTO crearPrestamo(PrestamoRequestDTO pRDto);
     public List<PrestamoResponseDTO> listarPrestamosPorUsuario(Long id);
     

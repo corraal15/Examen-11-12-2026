@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 @RequestMapping("/api/prestamos")
 public class PrestamoController {
     @Autowired
-        private IPrestamoService prestamoService;
+        private PrestamoService prestamoService;
         
 
 @PostMapping()

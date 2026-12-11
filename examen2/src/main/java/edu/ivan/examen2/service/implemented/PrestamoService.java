@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import edu.ivan.examen2.dtos.PrestamoRequestDTO;
 import edu.ivan.examen2.dtos.PrestamoResponseDTO;
@@ -17,6 +18,7 @@ import edu.ivan.examen2.repositories.IUsuarioRepository;
 import edu.ivan.examen2.service.interfaces.IPrestamoService;
 import jakarta.transaction.Transactional;
 
+@Service
 public class PrestamoService implements IPrestamoService{
 
 
@@ -48,6 +50,18 @@ public class PrestamoService implements IPrestamoService{
 
     @Override
     public List<PrestamoResponseDTO> listarPrestamosPorUsuario(Long id) {
+        
+        Optional<Usuario> optUsuario = usuarioRepo.findById(id);
+        Usuario u = optUsuario.get();
+        
+        List<PrestamoResponseDTO> listaPrestamos =new ArrayList<>();
+        for (PrestamoResponseDTO prestamoResponseDTO : listaPrestamos) {
+            listaPrestamos.add(prestamoResponseDTO);
+        }
+       
+        
+
+        return null;
         
     }
     
